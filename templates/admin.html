@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Panel — {{ quiz_title }}</title>
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <link rel="stylesheet" href="/static/css/animations.css" />
+  <script src="/static/js/theme.js"></script>
+</head>
+<body data-admin-path="{{ admin_path }}" data-authenticated="{{ 'true' if authenticated else 'false' }}">
+  <div class="app-shell wide">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="/static/icons/cozy-mug.svg" alt="" width="20" height="20" />
+        </span>
+        <span class="brand-title">Host Room — {{ quiz_title }}</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-secondary btn-sm" href="/screen" target="_blank" rel="noopener">Projector /screen</a>
+        <button id="admin-logout-btn" class="btn btn-secondary btn-sm hidden" type="button">Log out</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Login Card -->
+    <section id="admin-login-card" class="card stack {% if authenticated %}hidden{% endif %}" style="max-width: 440px; margin: 24px auto;">
+      <h2>Host Sign-In</h2>
+      <p class="muted small">Enter the host password from your environment configuration.</p>
+      {% if not password_configured %}
+      <div class="alert warning">
+        ADMIN_PASSWORD is not set in <code>.env</code> or environment variables.
+      </div>
+      {% endif %}
+      <form id="admin-login-form" class="stack">
+        <label for="admin-password" class="small muted">Password</label>
+        <input id="admin-password" class="input" type="password" autocomplete="current-password" required />
+        <div id="admin-login-error" class="alert error hidden" role="alert"></div>
+        <button class="btn btn-primary btn-block" type="submit">Unlock Host Controls</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <main id="admin-dashboard" class="stack {% if not authenticated %}hidden{% endif %}">
+      <div id="admin-toast" class="alert info hidden" role="status"></div>
+
+      <!-- Top stats -->
+      <section class="stat-row">
+        <div class="stat-box">
+          <div class="stat-label">Mode</div>
+          <div id="stat-mode" class="stat-val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Status</div>
+          <div id="stat-status" class="stat-val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Participants</div>
+          <div id="stat-players" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Online (WS)</div>
+          <div id="stat-online" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Progress</div>
+          <div id="stat-progress" class="stat-val">0 / 0</div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="card stack">
+        <div class="between">
+          <h3>Quiz Controls</h3>
+          <span id="admin-timer-pill" class="pill accent">Ready</span>
+        </div>
+        <div class="row">
+          <button id="btn-next" class="btn btn-primary" type="button">Start Quiz / Next Question</button>
+          <button id="btn-pause" class="btn btn-secondary" type="button">Pause / Resume</button>
+          <button id="btn-reveal" class="btn btn-warm" type="button">Reveal Answer</button>
+          <button id="btn-end" class="btn btn-secondary" type="button">End Quiz</button>
+        </div>
+        <div class="row">
+          <button id="btn-reload" class="btn btn-secondary btn-sm" type="button">Reload questions.json</button>
+          <a id="btn-export" class="btn btn-secondary btn-sm" href="{{ admin_path }}/export.csv">Export Results CSV</a>
+          <button id="btn-reset-keep" class="btn btn-danger btn-sm" type="button">Reset Scores (Keep Players)</button>
+          <button id="btn-reset-all" class="btn btn-danger btn-sm" type="button">Full Reset (Clear Players)</button>
+        </div>
+      </section>
+
+      <div class="admin-grid">
+        <!-- Current Question + Distribution -->
+        <section class="card stack">
+          <div class="between">
+            <h3>Current Question</h3>
+            <span id="admin-answered-pill" class="pill">0 answered</span>
+          </div>
+          <p id="admin-q-text" class="muted">No active question yet.</p>
+          <div id="admin-q-media" class="question-media hidden">
+            <img id="admin-q-img" alt="Question preview" />
+          </div>
+          <div id="admin-dist" class="dist-list"></div>
+        </section>
+
+        <!-- Live Leaderboard -->
+        <section class="card stack">
+          <h3>Top 10 Leaderboard</h3>
+          <ol id="admin-leaderboard" class="leaderboard-list"></ol>
+        </section>
+      </div>
+
+      <!-- Participants Table -->
+      <section class="card stack">
+        <div class="between">
+          <h3>Participants &amp; Focus Monitor</h3>
+          <span class="small muted">Tab-blur count is a light focus signal (not strict anti-cheat)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Streak</th>
+                <th>Tab Blurs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-participants-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

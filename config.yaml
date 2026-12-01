@@ -1,0 +1,33 @@
+quiz_title: "Cozy Campus Quiz Night"
+subtitle: "Grab a warm drink, settle in, and have fun"
+mode: "live" # "live" (admin-paced simultaneous) or "self_paced" (individual progress)
+default_time_limit: 20 # seconds per question when question omits time_limit
+default_points: 100 # base points when question omits points
+shuffle_options: true # per-player option shuffle mapped server-side
+reveal_answer: true # allow revealing correct answer + distribution after question closes
+auto_reveal_on_timeout: false # if true in live mode, reveal immediately when timer ends
+grace_period_ms: 500 # slight network grace on server-side deadline
+
+speed_bonus:
+  enabled: true
+  max_bonus: 50
+
+streak_bonus:
+  enabled: true
+  per_streak: 15 # awarded for consecutive correct answers (2nd = +15, 3rd = +30, ...)
+  max_bonus: 60
+
+admin:
+  path: "/host-room-7f3a" # non-obvious path; override with ADMIN_PATH env var if desired
+
+security:
+  production: false # set true (or PRODUCTION=true) behind ngrok to hide /docs, /redoc, /openapi.json
+  trust_proxy_headers: true # safely extract client IP from X-Forwarded-For behind ngrok
+  trusted_proxy_hops: 1
+  rate_limits:
+    join_per_minute: 200
+    answer_ip_per_minute: 300
+    answer_session_per_minute: 20
+    api_per_minute: 1000
+    admin_login_per_minute: 10
+    ws_per_minute: 200

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="Ringed planet and tiny stars">
+  <rect width="420" height="220" rx="18" fill="#2A2723"/>
+  <circle cx="80" cy="54" r="2.5" fill="#EAE2D5" opacity="0.8"/>
+  <circle cx="340" cy="48" r="3" fill="#EAE2D5" opacity="0.7"/>
+  <circle cx="360" cy="160" r="2" fill="#D4846B" opacity="0.8"/>
+  <circle cx="64" cy="158" r="2" fill="#5FA69F" opacity="0.8"/>
+  <circle cx="210" cy="110" r="46" fill="#C56D52"/>
+  <ellipse cx="210" cy="114" rx="92" ry="20" fill="none" stroke="#EAE2D5" stroke-width="7" transform="rotate(-14 210 114)" opacity="0.85"/>
+  <circle cx="195" cy="96" r="10" fill="#D4846B" opacity="0.6"/>
+</svg>

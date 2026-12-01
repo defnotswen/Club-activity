@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="Stacked books under a warm reading lamp">
+  <rect width="420" height="220" rx="18" fill="#EDE4D4"/>
+  <rect x="88" y="148" width="160" height="26" rx="6" fill="#C56D52"/>
+  <rect x="98" y="122" width="140" height="26" rx="6" fill="#3B7A74"/>
+  <rect x="110" y="98" width="118" height="24" rx="6" fill="#B58435"/>
+  <path d="M296 174V72h-30" fill="none" stroke="#2D2A26" stroke-width="6" stroke-linecap="round"/>
+  <path d="M242 72l24-28h28l-14 28z" fill="#4C8262"/>
+  <polygon points="246,72 280,72 308,174 220,174" fill="#F6ECD7" opacity="0.45"/>
+</svg>

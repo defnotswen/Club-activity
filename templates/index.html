@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ quiz_title }}</title>
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <link rel="stylesheet" href="/static/css/animations.css" />
+  <script src="/static/js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="/static/icons/cozy-mug.svg" alt="" width="20" height="20" />
+        </span>
+        <span class="brand-title">{{ quiz_title }}</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="conn-pill" class="pill hidden" aria-live="polite">
+          <span class="dot"></span>
+          <span id="conn-text">Connected</span>
+        </span>
+        <span id="score-pill" class="pill accent hidden">0 pts</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="stack">
+      <div id="sr-status" class="sr-only" aria-live="polite"></div>
+
+      <!-- Join Screen -->
+      <section id="view-join" class="card stack anim-fade-in">
+        <div class="stack">
+          <span class="pill secondary" style="align-self: flex-start;">
+            {% if mode == "live" %}Live Club Quiz{% else %}Self-Paced Quiz{% endif %}
+          </span>
+          <h1>{{ quiz_title }}</h1>
+          <p class="muted">{{ subtitle }}</p>
+        </div>
+
+        <form id="join-form" class="stack" novalidate>
+          <label for="player-name" class="small muted">Pick a display name (2–20 characters)</label>
+          <input
+            id="player-name"
+            name="name"
+            class="input"
+            type="text"
+            minlength="2"
+            maxlength="20"
+            autocomplete="nickname"
+            placeholder="e.g. CozyPanda"
+            required
+          />
+          <div id="join-error" class="alert error hidden" role="alert"></div>
+          <button id="join-btn" class="btn btn-primary btn-block" type="submit">
+            Pull up a chair &amp; join
+          </button>
+        </form>
+      </section>
+
+      <!-- Waiting / Lobby Screen -->
+      <section id="view-waiting" class="card stack hidden anim-fade-in">
+        <div class="between">
+          <span class="pill accent">In the lobby</span>
+          <span id="waiting-name" class="pill"></span>
+        </div>
+        <h2>Grab a comfy seat!</h2>
+        <p id="waiting-copy" class="muted">Waiting for the host to start the quiz...</p>
+        <div class="cozy-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="small muted">Keep this tab open — questions will appear right here automatically.</p>
+      </section>
+
+      <!-- Paused Screen -->
+      <section id="view-paused" class="card stack hidden anim-fade-in">
+        <span class="pill warning" style="align-self: flex-start;">Short intermission</span>
+        <h2>Quiz paused</h2>
+        <p class="muted">Take a sip of water — we will pick right back up in a moment.</p>
+      </section>
+
+      <!-- Active Question Card (persists across morph transitions) -->
+      <section id="view-question" class="card question-card question-protected hidden" aria-label="Active Question">
+        <div class="q-body-fade" id="q-body">
+          <div class="timer-track" aria-hidden="true">
+            <div id="q-timer-fill" class="timer-fill"></div>
+          </div>
+
+          <div class="question-meta">
+            <span id="q-progress">Question 1 of 1</span>
+            <span id="q-timer-text" aria-live="off">20s</span>
+          </div>
+
+          <h2 id="q-text" class="question-text"></h2>
+
+          <div id="q-media-wrap" class="question-media hidden">
+            <img id="q-media-img" alt="Question illustration" draggable="false" />
+          </div>
+
+          <div id="q-options" class="options-grid" role="group" aria-label="Answer choices"></div>
+
+          <div id="q-feedback" class="alert info hidden" style="margin-top: 14px;" role="status"></div>
+        </div>
+      </section>
+
+      <!-- Inter-question Leaderboard -->
+      <section id="view-leaderboard" class="card stack hidden anim-rise-in">
+        <div class="between">
+          <h3>Top Standings</h3>
+          <span id="my-rank-pill" class="pill accent"></span>
+        </div>
+        <ol id="player-leaderboard" class="leaderboard-list"></ol>
+      </section>
+
+      <!-- Final Score + Podium -->
+      <section id="view-ended" class="card stack hidden anim-rise-in">
+        <div class="between">
+          <span class="pill success">Quiz Complete</span>
+          <span id="final-rank-pill" class="pill accent"></span>
+        </div>
+        <h2>Thanks for playing!</h2>
+        <p id="final-summary" class="muted"></p>
+
+        <div id="player-podium" class="podium"></div>
+
+        <h3 style="margin-top: 8px;">Top 10 Leaderboard</h3>
+        <ol id="ended-leaderboard" class="leaderboard-list"></ol>
+      </section>
+
+      <!-- Friendly Error / Kicked Screen -->
+      <section id="view-error" class="card stack hidden anim-fade-in">
+        <span class="pill secondary" style="align-self: flex-start;">Heads up</span>
+        <h2 id="error-title">Connection hiccup</h2>
+        <p id="error-message" class="muted">Trying to reconnect you to the quiz...</p>
+        <button id="retry-btn" class="btn btn-secondary" type="button">Reconnect now</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/quiz.js"></script>
+</body>
+</html>

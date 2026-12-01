@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Cozy Campus Quiz Night — GPU-Only Animations (transform + opacity only)
+   ========================================================================== */
+
+/* Waiting dots: calm breathing */
+.cozy-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.cozy-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.4;
+  animation: cozy-breathe 1.6s ease-in-out infinite;
+}
+
+.cozy-dots span:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+.cozy-dots span:nth-child(3) {
+  animation-delay: 440ms;
+}
+
+@keyframes cozy-breathe {
+  0%, 100% {
+    transform: translateY(0) scale(0.88);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.1);
+    opacity: 0.95;
+  }
+}
+
+/* Question card entrance animations */
+.question-card {
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.anim-fade-in {
+  animation: q-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-out {
+  animation: q-slide-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.anim-slide-in {
+  animation: q-slide-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-rise-in {
+  animation: q-rise-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-flip-in {
+  animation: q-flip-in 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  backface-visibility: hidden;
+}
+
+.anim-zoom-in {
+  animation: q-zoom-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes q-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes q-slide-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-26px, 0, 0);
+  }
+}
+
+@keyframes q-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes q-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes q-flip-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(72deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes q-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Typewriter spans: zero layout reflow, pure opacity */
+.tw-word {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.tw-word.is-shown {
+  opacity: 1;
+}
+
+/* Morph inner content fade */
+.q-body-fade {
+  transition: opacity 240ms ease;
+}
+
+.q-body-fade.is-fading {
+  opacity: 0;
+}
+
+/* Staggered option entrance */
+.option-stagger {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: opt-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger-i, 0) * 55ms + var(--base-delay, 80ms));
+}
+
+@keyframes opt-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Calm lock-in micro-pop */
+.option-btn.is-just-locked {
+  animation: lock-pop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lock-pop {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+/* Podium gentle rise */
+.podium-slot {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  animation: q-rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.podium-slot.third { animation-delay: 80ms; }
+.podium-slot.second { animation-delay: 180ms; }
+.podium-slot.first { animation-delay: 300ms; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .cozy-dots span {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .anim-slide-out,
+  .anim-slide-in,
+  .anim-rise-in,
+  .anim-flip-in,
+  .anim-zoom-in,
+  .anim-fade-in,
+  .option-stagger,
+  .podium-slot,
+  .option-btn.is-just-locked {
+    animation: q-fade-in 160ms ease both !important;
+    animation-delay: 0ms !important;
+    transform: none !important;
+  }
+
+  .timer-fill {
+    transition-property: transform;
+  }
+
+  .tw-word {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

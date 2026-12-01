@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Screen — {{ quiz_title }}</title>
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <link rel="stylesheet" href="/static/css/animations.css" />
+  <script src="/static/js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell screen-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="/static/icons/cozy-mug.svg" alt="" width="20" height="20" />
+        </span>
+        <span class="brand-title">{{ quiz_title }}</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="screen-players-pill" class="pill accent">0 joined</span>
+        <span id="screen-status-pill" class="pill">Lobby</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Lobby View -->
+    <section id="screen-lobby" class="card stack anim-fade-in">
+      <span class="pill secondary" style="align-self: flex-start;">Join on your phone</span>
+      <h1 style="font-size: clamp(1.8rem, 4vw, 2.7rem);">{{ quiz_title }}</h1>
+      <p class="muted" style="font-size: 1.15rem;">{{ subtitle }}</p>
+      <div class="alert info">
+        Open <strong id="screen-join-url"></strong> on your phone and pick a cozy nickname!
+      </div>
+      <div class="cozy-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Live Question + Leaderboard -->
+    <section id="screen-active" class="screen-grid hidden">
+      <div id="screen-question-card" class="card question-card stack">
+        <div class="timer-track" aria-hidden="true">
+          <div id="screen-timer-fill" class="timer-fill"></div>
+        </div>
+        <div class="question-meta">
+          <span id="screen-q-progress">Question 1</span>
+          <span id="screen-q-answered">0 answers</span>
+          <span id="screen-q-timer">20s</span>
+        </div>
+        <h2 id="screen-q-text" class="screen-question-text"></h2>
+        <div id="screen-q-media" class="question-media hidden">
+          <img id="screen-q-img" alt="Question illustration" />
+        </div>
+        <div id="screen-q-options" class="screen-options"></div>
+        <div id="screen-dist" class="dist-list hidden" style="margin-top: 10px;"></div>
+      </div>
+
+      <aside class="card stack">
+        <h3>Top 10 Leaderboard</h3>
+        <ol id="screen-leaderboard" class="leaderboard-list"></ol>
+      </aside>
+    </section>
+
+    <!-- Final Podium View -->
+    <section id="screen-ended" class="card stack hidden anim-rise-in">
+      <span class="pill success" style="align-self: flex-start;">Final Standings</span>
+      <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem);">Congratulations!</h1>
+      <div id="screen-podium" class="podium" style="max-width: 640px;"></div>
+      <h3>Top 10 Leaderboard</h3>
+      <ol id="screen-ended-leaderboard" class="leaderboard-list"></ol>
+    </section>
+  </div>
+
+  <script src="/static/js/screen.js"></script>
+</body>
+</html>

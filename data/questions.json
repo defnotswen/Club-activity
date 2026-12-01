@@ -1,0 +1,90 @@
+[
+  {
+    "id": "q1",
+    "question": "Warm-up sip: Which country consumes the most coffee per person each year?",
+    "image": "campus-coffee.svg",
+    "options": ["Italy", "Finland", "Colombia", "Japan"],
+    "answer": 1,
+    "animation": "fade",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q2",
+    "question": "Which HTTP status code means 'I'm a teapot' (RFC 2324)?",
+    "image": null,
+    "options": ["402", "418", "426", "451"],
+    "answer": 1,
+    "animation": "morph",
+    "time_limit": 18,
+    "points": 100
+  },
+  {
+    "id": "q3",
+    "question": "In late-night library lore, which library is the largest by collection size in the world?",
+    "image": "night-library.svg",
+    "options": [
+      "Bodleian Library",
+      "Library of Congress",
+      "Bibliothèque nationale de France",
+      "New York Public Library"
+    ],
+    "answer": 1,
+    "animation": "slide",
+    "time_limit": 20,
+    "points": 120
+  },
+  {
+    "id": "q4",
+    "question": "What does the 'S' in HTTPS stand for?",
+    "image": null,
+    "options": ["Simple", "Secure", "Synchronized", "Stateless"],
+    "answer": 1,
+    "animation": "rise",
+    "time_limit": 15,
+    "points": 100
+  },
+  {
+    "id": "q5",
+    "question": "Which planet in our solar system has the most confirmed moons?",
+    "image": "planet-orbit.svg",
+    "options": ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    "answer": 1,
+    "animation": "flip",
+    "time_limit": 20,
+    "points": 120
+  },
+  {
+    "id": "q6",
+    "question": "Which Python data structure preserves insertion order as a guaranteed language feature since Python 3.7?",
+    "image": null,
+    "options": ["set", "dict", "frozenset", "heapq"],
+    "answer": 1,
+    "animation": "zoom"
+  },
+  {
+    "id": "q7",
+    "question": "Which CSS properties can browsers animate on the GPU without triggering layout or paint?",
+    "image": null,
+    "options": [
+      "width and height",
+      "transform and opacity",
+      "margin and padding",
+      "top and left"
+    ],
+    "answer": 1,
+    "animation": "typewriter",
+    "time_limit": 22,
+    "points": 150
+  },
+  {
+    "id": "q8",
+    "question": "Final lightning round (no entrance motion): What is 2 to the power of 10?",
+    "image": null,
+    "options": ["512", "1000", "1024", "2048"],
+    "answer": 2,
+    "animation": "none",
+    "time_limit": 12,
+    "points": 100
+  }
+]
