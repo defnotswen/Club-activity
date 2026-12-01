@@ -191,7 +191,7 @@ def main() -> int:
     temp_dir = None
     try:
         if args.spawn:
-            temp_dir = tempfile.TemporaryDirectory()
+            temp_dir = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
             env = os.environ.copy()
             env["ADMIN_PASSWORD"] = args.password
             env["SECRET_KEY"] = "load-test-secret-key-at-least-32-chars"

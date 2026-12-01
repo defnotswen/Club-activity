@@ -38,6 +38,7 @@ class QuizStatus(str, Enum):
     WAITING = "waiting"
     QUESTION = "question"
     PAUSED = "paused"
+    CLOSED = "closed"
     REVEAL = "reveal"
     ENDED = "ended"
 

@@ -114,11 +114,25 @@ def test_production_hides_docs_and_sets_security_headers(tmp_path: Path, monkeyp
         assert res.headers["x-content-type-options"] == "nosniff"
         assert res.headers["x-frame-options"] == "DENY"
         assert "content-security-policy" in res.headers
+        assert client.get("/screen").status_code == 200
+        assert client.get("/host-room-7f3a").status_code == 200
+        for asset in (
+            "/static/css/theme.css",
+            "/static/css/animations.css",
+            "/static/js/theme.js",
+            "/static/js/quiz.js",
+            "/static/js/admin.js",
+            "/static/js/screen.js",
+            "/static/icons/cozy-mug.svg",
+        ):
+            assert client.get(asset).status_code == 200
 
 
 def test_live_quiz_security_media_and_scoring(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     app = _make_test_app(tmp_path, monkeypatch, mode="live", shuffle_options=True)
-    with TestClient(app) as admin, TestClient(app) as p1, TestClient(app) as p2:
+    with TestClient(app) as admin:
+        p1 = TestClient(app)
+        p2 = TestClient(app)
         # Admin login checks
         assert admin.get("/host-room-7f3a/state").status_code == 401
         assert admin.post("/host-room-7f3a/login", json={"password": "wrong"}).status_code == 401
