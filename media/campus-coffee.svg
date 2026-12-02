@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="Warm mug on a wooden table">
-  <rect width="420" height="220" rx="18" fill="#F2E9DA"/>
-  <rect y="158" width="420" height="62" fill="#DFCEB4"/>
-  <ellipse cx="210" cy="166" rx="74" ry="12" fill="#C9B496"/>
-  <path d="M158 92h94v52a32 32 0 0 1-32 32h-30a32 32 0 0 1-32-32V92z" fill="#3B7A74"/>
-  <path d="M252 104h18a16 16 0 0 1 0 32h-18" fill="none" stroke="#3B7A74" stroke-width="10" stroke-linecap="round"/>
-  <ellipse cx="205" cy="92" rx="47" ry="9" fill="#5D4037"/>
-  <path d="M186 72c0-10 8-14 8-24M208 68c0-10 8-14 8-24M228 74c0-10 8-14 8-24" fill="none" stroke="#C56D52" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
-</svg>

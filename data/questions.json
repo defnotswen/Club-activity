@@ -1,90 +1,332 @@
 [
   {
     "id": "q1",
-    "question": "Warm-up sip: Which country consumes the most coffee per person each year?",
-    "image": "campus-coffee.svg",
-    "options": ["Italy", "Finland", "Colombia", "Japan"],
+    "question": "Increment & Short-Circuit Check\n \n  What will be the exact output printed on the screen?",
+    "image": "q1_code.png",
+    "options": [
+      "Match: 6 11",
+      "6 11",
+      "5 10",
+      "Match: 6 12"
+    ],
+    "answer": 1,
+    "animation": "typewriter",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q2",
+    "question": "Loop with Continue\n \n  What value of 'sum' gets printed after the loop finishes?",
+    "image": "q2_code.png",
+    "options": [
+      "15",
+      "6",
+      "9",
+      "12"
+    ],
+    "answer": 2,
+    "animation": "slide",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q3",
+    "question": "Integer Division & Modulo\n \n  Calculate the exact integer printed by printf.",
+    "image": "q3_code.png",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "3"
+    ],
+    "answer": 1,
+    "animation": "fade",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q4",
+    "question": "Logical OR Trap\n \n  What values of 'p' and 'q' are displayed?",
+    "image": "q4_code.png",
+    "options": [
+      "0 5",
+      "1 5",
+      "0 6",
+      "1 6"
+    ],
+    "answer": 3,
+    "animation": "flip",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q5",
+    "question": "Switch Fall-Through\n \n  What final value of 'score' is printed?",
+    "image": "q5_code.png",
+    "options": [
+      "3",
+      "8",
+      "10",
+      "9"
+    ],
+    "answer": 1,
+    "animation": "rise",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q6",
+    "question": "Spot the Runtime Bug\n \n Identify the exact 1-character bug that breaks this program.",
+    "image": "q6_code.png",
+    "options": [
+      "Missing '&' before age in scanf",
+      "Missing ';' after int age",
+      "Wrong format specifier: %d should be %i",
+      "Missing '*' before age in printf"
+    ],
+    "answer": 0,
+    "animation": "zoom",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q7",
+    "question": "Everyday Observation: Which iconic Indian monument is printed on the back of a standard ₹500 currency note?",
+    "image": null,
+    "options": [
+      "Qutub Minar",
+      "Red Fort (Lal Qila)",
+      "Sanchi Stupa",
+      "Gateway of India"
+    ],
     "answer": 1,
     "animation": "fade",
     "time_limit": 20,
     "points": 100
   },
   {
-    "id": "q2",
-    "question": "Which HTTP status code means 'I'm a teapot' (RFC 2324)?",
+    "id": "q8",
+    "question": "Cinema & Pop Culture: In the Marvel Cinematic Universe, Thor wields two legendary weapons. Which pair names his original hammer and his later battle-axe?",
     "image": null,
-    "options": ["402", "418", "426", "451"],
-    "answer": 1,
-    "animation": "morph",
-    "time_limit": 18,
-    "points": 100
-  },
-  {
-    "id": "q3",
-    "question": "In late-night library lore, which library is the largest by collection size in the world?",
-    "image": "night-library.svg",
     "options": [
-      "Bodleian Library",
-      "Library of Congress",
-      "Bibliothèque nationale de France",
-      "New York Public Library"
+      "Mjolnir and Stormbreaker",
+      "Stormbreaker and Mjolnir",
+      "Gungnir and Mjolnir",
+      "Mjolnir and Jarnbjorn"
     ],
-    "answer": 1,
+    "answer": 0,
     "animation": "slide",
     "time_limit": 20,
-    "points": 120
-  },
-  {
-    "id": "q4",
-    "question": "What does the 'S' in HTTPS stand for?",
-    "image": null,
-    "options": ["Simple", "Secure", "Synchronized", "Stateless"],
-    "answer": 1,
-    "animation": "rise",
-    "time_limit": 15,
     "points": 100
   },
   {
-    "id": "q5",
-    "question": "Which planet in our solar system has the most confirmed moons?",
-    "image": "planet-orbit.svg",
-    "options": ["Jupiter", "Saturn", "Uranus", "Neptune"],
-    "answer": 1,
-    "animation": "flip",
-    "time_limit": 20,
-    "points": 120
-  },
-  {
-    "id": "q6",
-    "question": "Which Python data structure preserves insertion order as a guaranteed language feature since Python 3.7?",
-    "image": null,
-    "options": ["set", "dict", "frozenset", "heapq"],
-    "answer": 1,
-    "animation": "zoom"
-  },
-  {
-    "id": "q7",
-    "question": "Which CSS properties can browsers animate on the GPU without triggering layout or paint?",
+    "id": "q9",
+    "question": "Nature & Forensics: Which tree-dwelling animal has fingerprints so nearly identical to human fingerprints that they have occasionally confused real crime scene investigators?",
     "image": null,
     "options": [
-      "width and height",
-      "transform and opacity",
-      "margin and padding",
-      "top and left"
+      "Sloth",
+      "Koala",
+      "Orangutan",
+      "Red panda"
     ],
     "answer": 1,
-    "animation": "typewriter",
-    "time_limit": 22,
+    "animation": "morph",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q10",
+    "question": "The Locked Room Mystery: A man is found inside a completely locked room with no windows and no furniture, only a puddle of water on the floor beneath him, and he is hanging from the high ceiling beam. How did he reach the ceiling?",
+    "image": null,
+    "options": [
+      "He climbed up the wall corners",
+      "He stood on a block of ice that melted",
+      "He used a hidden rope ladder",
+      "He jumped from the doorframe"
+    ],
+    "answer": 1,
+    "animation": "rise",
+    "time_limit": 25,
+    "points": 100
+  },
+  {
+    "id": "q11",
+    "question": "The Two Guards & Two Doors: You face two doors, one leads to freedom and one to a trap. Two guards stand by: one ALWAYS tells the truth, one ALWAYS lies. What single question can you ask EITHER guard to guarantee picking the safe door?",
+    "image": null,
+    "options": [
+      "\"Are you the truthful guard?\"",
+      "\"Does this door lead to freedom?\"",
+      "\"Which door would the OTHER guard say is safe?\"",
+      "\"Which door did the last prisoner pick?\""
+    ],
+    "answer": 2,
+    "animation": "flip",
+    "time_limit": 30,
+    "points": 100
+  },
+  {
+    "id": "q12",
+    "question": "The Polar Bear House: A house is built such that all four of its walls face directly South. A bear walks right past the front door. What color is the bear?",
+    "image": null,
+    "options": [
+      "Brown",
+      "Black",
+      "White",
+      "Grey"
+    ],
+    "answer": 2,
+    "animation": "zoom",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q13",
+    "question": "Calendar Trick: Some months of the year have 30 days, and some have 31 days. How many months of the year have 28 days?",
+    "image": null,
+    "options": [
+      "1",
+      "2",
+      "All 12",
+      "None"
+    ],
+    "answer": 2,
+    "animation": "fade",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q14",
+    "question": "Live AI Round: The Filter-Coffee Coder Cat. Which prompt would recreate this target picture most accurately?",
+    "image": "q14_cat.png",
+    "options": [
+      "3D cartoon illustration of a cute orange cat wearing big round glasses and a blue tie, typing on a silver laptop at a wooden cafe desk beside a steaming South Indian filter coffee tumbler.",
+      "Realistic photo of a grey tabby cat sleeping on a sofa next to a cup of green tea and a paperback book.",
+      "Anime-style black cat wearing a red bowtie and square glasses, playing a guitar on a rooftop at night.",
+      "Flat vector of a white dog in a lab coat holding a smartphone beside a glass of orange juice."
+    ],
+    "answer": 0,
+    "animation": "zoom",
+    "time_limit": 30,
     "points": 150
   },
   {
-    "id": "q8",
-    "question": "Final lightning round (no entrance motion): What is 2 to the power of 10?",
+    "id": "q15",
+    "question": "Live AI Round: Chef Robot Dosa Flip. Which prompt would recreate this target picture most accurately?",
+    "image": "q15_robot.png",
+    "options": [
+      "Cute pink robot baking a chocolate cake in a bakery with a tall red hat and a rolling pin.",
+      "Funny 3D cartoon blue robot with glowing yellow eyes wearing a tall white chef hat and white apron, flipping a golden masala dosa in a black pan in a tiled kitchen with chutney bowls.",
+      "Realistic photo of a chef tossing a pizza dough in a wood-fired pizzeria.",
+      "Green robot with red eyes grilling burgers on a barbecue in a backyard."
+    ],
+    "answer": 1,
+    "animation": "zoom",
+    "time_limit": 30,
+    "points": 150
+  },
+  {
+    "id": "q16",
+    "question": "Live AI Round: Skater Pigeon With Pizza. Which prompt would recreate this target picture most accurately?",
+    "image": "q16_pigeon.png",
+    "options": [
+      "Cartoon crow wearing a top hat and roller skates, carrying an umbrella in the rain.",
+      "Realistic photo of a seagull eating french fries on a beach boardwalk at sunset.",
+      "Watercolor painting of a white dove carrying an olive branch over a calm sea.",
+      "Cool 3D cartoon grey pigeon wearing black sunglasses and red sneakers riding a yellow skateboard down a sunny city street while holding a slice of pepperoni pizza."
+    ],
+    "answer": 3,
+    "animation": "zoom",
+    "time_limit": 30,
+    "points": 150
+  },
+  {
+    "id": "q17",
+    "question": "Origin of 'Debugging': In 1947, Grace Hopper logged the very first 'computer bug' in a Harvard Mark II relay machine. What actual living creature was taped into her logbook?",
     "image": null,
-    "options": ["512", "1000", "1024", "2048"],
-    "answer": 2,
-    "animation": "none",
-    "time_limit": 12,
+    "options": [
+      "A cockroach",
+      "A moth",
+      "A spider",
+      "A beetle"
+    ],
+    "answer": 1,
+    "animation": "typewriter",
+    "time_limit": 20,
     "points": 100
+  },
+  {
+    "id": "q18",
+    "question": "Python's Secret Name: Everyone assumes the Python language was named after the snake. What was it actually named after by its creator, Guido van Rossum?",
+    "image": null,
+    "options": [
+      "Monty Python's Flying Circus",
+      "Pythagoras",
+      "The Python mythological serpent of Delphi",
+      "Fawlty Towers"
+    ],
+    "answer": 0,
+    "animation": "slide",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q19",
+    "question": "Browser Lifesaver Shortcut: You accidentally closed an important tab in Chrome or Edge during a lab exam. Which 3-key shortcut reopens your last closed tab?",
+    "image": null,
+    "options": [
+      "Ctrl + Shift + N",
+      "Ctrl + Shift + T",
+      "Ctrl + Alt + T",
+      "Ctrl + Z + T"
+    ],
+    "answer": 1,
+    "animation": "rise",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q20",
+    "question": "The Digital Paradox: What has keys that open no locks, space but no room, and allows you to enter without ever going outside?",
+    "image": null,
+    "options": [
+      "A computer keyboard",
+      "A piano",
+      "A map",
+      "A safe"
+    ],
+    "answer": 0,
+    "animation": "morph",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q21",
+    "question": "Classic Tech Origin: Before becoming a video game giant, what product did Nintendo originally manufacture when it was founded in 1889?",
+    "image": null,
+    "options": [
+      "Toy trains",
+      "Handmade playing cards (Hanafuda)",
+      "Pocket calculators",
+      "Rice cookers"
+    ],
+    "answer": 1,
+    "animation": "flip",
+    "time_limit": 20,
+    "points": 100
+  },
+  {
+    "id": "q22",
+    "question": "FINAL BOSS: The 4-Line 'C-O-D-E' Acrostic: Without using an AI phone app, write a funny 4-line poem about surviving 1st-semester engineering where the first letters of the 4 lines spell C - O - D - E!",
+    "image": null,
+    "options": [
+      "Compiler errors at 2 AM / Only one missing semicolon / Debugging with pure caffeine / Eventually it runs!",
+      "Coding all night long / Overthinking every bracket / Don't forget the return / Ending with zero warnings",
+      "Coffee on my desk / Output finally matches / Debugged every loop / Exam day is ready",
+      "C programming fun / Operators in my sleep / Data structures hard / Every lab completed"
+    ],
+    "answer": 0,
+    "animation": "typewriter",
+    "time_limit": 45,
+    "points": 200
   }
 ]
